@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rotate PDF | CloudNest</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .tool-page {
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .tool-container {
+            width: 100%;
+            max-width: 850px;
+        }
+
+        .tool-back {
+            display: inline-block;
+            margin-bottom: 25px;
+            text-decoration: none;
+        }
+
+        .tool-page .dashboard-header {
+            margin-bottom: 30px;
+        }
+
+        .tool-page .ai-agent-card {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .rotation-options {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .rotation-options label {
+            cursor: pointer;
+            padding: 12px 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+        }
+
+        .rotation-options input {
+            margin-right: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="tool-page">
+
+    <div class="tool-container">
+
+        <a href="{{ url_for('pdf_tools') }}" class="tool-back">
+            ← Back to PDF Tools
+        </a>
+
+        <header class="dashboard-header">
+
+            <div>
+                <h1>Rotate PDF 🔄</h1>
+
+                <p>
+                    Rotate all pages of your PDF document
+                    and download the modified file.
+                </p>
+            </div>
+
+            <div class="user-avatar">
+                {{ name[0]|upper }}
+            </div>
+
+        </header>
+
+        <section class="ai-agent-card">
+
+            <span class="ai-badge">
+                🔄 PDF ROTATOR
+            </span>
+
+            <h2>Rotate your PDF pages</h2>
+
+            <p>
+                Upload a PDF and choose the rotation angle
+                for all pages.
+            </p>
+
+            <form method="POST"
+                  action="{{ url_for('rotate_pdf') }}"
+                  enctype="multipart/form-data">
+
+                <div class="upload-box">
+
+                    <div class="tool-icon">
+                        📄
+                    </div>
+
+                    <h3>Select a PDF file</h3>
+
+                    <p>Upload one PDF document.</p>
+
+                    <input
+                        type="file"
+                        name="pdf_file"
+                        accept=".pdf,application/pdf"
+                        required
+                    >
+
+                </div>
+
+                <div style="margin-top: 25px; text-align: center;">
+
+                    <h3>Choose rotation angle</h3>
+
+                    <div class="rotation-options">
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="rotation"
+                                value="90"
+                                checked
+                            >
+                            🔄 90°
+                        </label>
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="rotation"
+                                value="180"
+                            >
+                            🔃 180°
+                        </label>
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="rotation"
+                                value="270"
+                            >
+                            ↩️ 270°
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="ai-button"
+                    style="margin-top: 25px;">
+
+                    🔄 Rotate PDF
+
+                </button>
+
+            </form>
+
+        </section>
+
+    </div>
+
+</main>
+
+</body>
+</html>

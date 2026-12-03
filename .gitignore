@@ -1,0 +1,13 @@
+
+venv/
+.env
+instance/
+__pycache__/
+*.pyc
+*.db
+*.sqlite
+*.sqlite3
+app backup.py
+app backup 2.py
+static/outputs/
+static/workspace/

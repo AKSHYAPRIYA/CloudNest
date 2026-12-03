@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Convert Image | CloudNest</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .tool-page {
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .tool-container {
+            width: 100%;
+            max-width: 850px;
+        }
+
+        .tool-back {
+            display: inline-block;
+            margin-bottom: 25px;
+            text-decoration: none;
+        }
+
+        .tool-page .dashboard-header {
+            margin-bottom: 30px;
+        }
+
+        .tool-page .ai-agent-card {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .format-select {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="tool-page">
+
+    <div class="tool-container">
+
+        <a href="{{ url_for('image_tools') }}" class="tool-back">
+            ← Back to Image Tools
+        </a>
+
+        <header class="dashboard-header">
+
+            <div>
+                <h1>Convert Image 🔄</h1>
+
+                <p>
+                    Convert your images between JPG, PNG and WEBP formats.
+                </p>
+            </div>
+
+            <div class="user-avatar">
+                {{ name[0]|upper }}
+            </div>
+
+        </header>
+
+        <section class="ai-agent-card">
+
+            <span class="ai-badge">
+                🔄 IMAGE CONVERTER
+            </span>
+
+            <h2>Convert your image</h2>
+
+            <p>
+                Upload an image, choose the output format,
+                and CloudNest will convert it for you.
+            </p>
+
+            <form method="POST"
+                  action="{{ url_for('convert_image') }}"
+                  enctype="multipart/form-data">
+
+                <div class="upload-box">
+
+                    <div class="tool-icon">
+                        🖼️
+                    </div>
+
+                    <h3>Select an image</h3>
+
+                    <p>
+                        Supported formats: JPG, JPEG, PNG, WEBP
+                    </p>
+
+                    <input
+                        type="file"
+                        name="image_file"
+                        accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                        required
+                    >
+
+                </div>
+
+                <div style="margin-top: 20px;">
+
+                    <label for="output_format">
+                        <strong>Convert To</strong>
+                    </label>
+
+                    <select
+                        id="output_format"
+                        name="output_format"
+                        class="format-select"
+                        required
+                    >
+
+                        <option value="jpg">JPG</option>
+                        <option value="png">PNG</option>
+                        <option value="webp">WEBP</option>
+
+                    </select>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="ai-button"
+                    style="margin-top: 20px;"
+                >
+                    🔄 Convert Image
+                </button>
+
+            </form>
+
+        </section>
+
+    </div>
+
+</main>
+
+</body>
+</html>

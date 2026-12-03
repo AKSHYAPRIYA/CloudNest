@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rotate Image | CloudNest</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .tool-page {
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .tool-container {
+            width: 100%;
+            max-width: 850px;
+        }
+
+        .tool-back {
+            display: inline-block;
+            margin-bottom: 25px;
+            text-decoration: none;
+        }
+
+        .tool-page .dashboard-header {
+            margin-bottom: 30px;
+        }
+
+        .tool-card {
+            width: 100%;
+            max-width: 700px;
+            margin: 0 auto;
+            box-sizing: border-box;
+        }
+
+        .tool-input {
+            display: block;
+            width: 100%;
+            margin-top: 10px;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        .angle-select {
+            background: white;
+        }
+
+        .rotate-button {
+            margin-top: 25px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="tool-page">
+
+    <div class="tool-container">
+
+        <a href="{{ url_for('image_tools') }}" class="tool-back">
+            ← Back to Image Tools
+        </a>
+
+        <header class="dashboard-header">
+
+            <div>
+                <h1>Rotate Image 🔃</h1>
+
+                <p>
+                    Rotate your image by 90°, 180° or 270°.
+                </p>
+            </div>
+
+            <div class="user-avatar">
+                {{ name[0]|upper }}
+            </div>
+
+        </header>
+
+        <section class="tools-section">
+
+            <div class="section-title">
+
+                <h2>Rotate Image</h2>
+
+                <p>
+                    Upload an image and choose the rotation angle.
+                </p>
+
+            </div>
+
+            <div class="tool-card">
+
+                <div class="tool-icon">
+                    🔃
+                </div>
+
+                <h3>Rotate Your Image</h3>
+
+                <p>
+                    Select an image and choose how much you
+                    want to rotate it.
+                </p>
+
+                <form method="POST"
+                      action="{{ url_for('rotate_image') }}"
+                      enctype="multipart/form-data">
+
+                    <div style="margin-top: 25px; text-align: left;">
+
+                        <label for="image_file">
+                            <strong>Select Image</strong>
+                        </label>
+
+                        <input
+                            type="file"
+                            id="image_file"
+                            name="image_file"
+                            accept=".jpg,.jpeg,.png,.webp"
+                            required
+                            class="tool-input"
+                        >
+
+                    </div>
+
+                    <div style="margin-top: 20px; text-align: left;">
+
+                        <label for="angle">
+                            <strong>Rotation Angle</strong>
+                        </label>
+
+                        <select
+                            id="angle"
+                            name="angle"
+                            required
+                            class="tool-input angle-select"
+                        >
+
+                            <option value="90">
+                                90° Clockwise
+                            </option>
+
+                            <option value="180">
+                                180°
+                            </option>
+
+                            <option value="270">
+                                270° Clockwise
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div style="
+                        margin-top: 20px;
+                        padding: 15px;
+                        background: #f5f5f5;
+                        border-radius: 8px;
+                        text-align: left;
+                    ">
+
+                        <p style="margin: 0;">
+                            💡 You can rotate your image by
+                            <strong>90°</strong>,
+                            <strong>180°</strong> or
+                            <strong>270°</strong>.
+                        </p>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="ai-button rotate-button"
+                    >
+                        🔃 Rotate Image →
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+</body>
+</html>

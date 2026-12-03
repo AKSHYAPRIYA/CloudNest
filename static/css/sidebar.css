@@ -1,0 +1,39 @@
+
+/* COMMON CLOUDNEST SIDEBAR */
+
+.sidebar {
+    width: 240px;
+    min-width: 240px;
+    background: #111827;
+    color: white;
+    padding: 25px 15px;
+    box-sizing: border-box;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.nav-item {
+    display: block;
+    text-decoration: none;
+    color: #d1d5db;
+    padding: 13px 15px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    transition: 0.2s;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background: #2563eb;
+    color: white;
+}
+
+.logout {
+    margin-top: 30px;
+    color: #fca5a5;
+}

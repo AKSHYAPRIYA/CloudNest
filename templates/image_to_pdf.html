@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Image to PDF | CloudNest</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .tool-page {
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .tool-container {
+            width: 100%;
+            max-width: 850px;
+        }
+
+        .tool-back {
+            display: inline-block;
+            margin-bottom: 25px;
+            text-decoration: none;
+        }
+
+        .tool-page .dashboard-header {
+            margin-bottom: 30px;
+        }
+
+        .tool-page .ai-agent-card {
+            width: 100%;
+            box-sizing: border-box;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<main class="tool-page">
+
+    <div class="tool-container">
+
+        <a href="{{ url_for('pdf_tools') }}" class="tool-back">
+            ← Back to PDF Tools
+        </a>
+
+        <header class="dashboard-header">
+
+            <div>
+                <h1>Image → PDF 📑</h1>
+
+                <p>
+                    Convert multiple images into a single PDF document.
+                </p>
+            </div>
+
+            <div class="user-avatar">
+                {{ name[0]|upper }}
+            </div>
+
+        </header>
+
+        <section class="ai-agent-card">
+
+            <span class="ai-badge">
+                📑 IMAGE CONVERTER
+            </span>
+
+            <h2>Convert Images to PDF</h2>
+
+            <p>
+                Select multiple JPG, JPEG or PNG images.
+                CloudNest will combine them into one PDF.
+            </p>
+
+            <form method="POST"
+                  action="{{ url_for('image_to_pdf') }}"
+                  enctype="multipart/form-data">
+
+                <div class="upload-box">
+
+                    <div class="tool-icon">
+                        🖼️
+                    </div>
+
+                    <h3>Select image files</h3>
+
+                    <p>You can select multiple images.</p>
+
+                    <input
+                        type="file"
+                        name="image_files"
+                        accept=".jpg,.jpeg,.png"
+                        multiple
+                        required
+                    >
+
+                </div>
+
+                <button type="submit" class="ai-button">
+                    📑 Convert to PDF
+                </button>
+
+            </form>
+
+        </section>
+
+    </div>
+
+</main>
+
+</body>
+</html>

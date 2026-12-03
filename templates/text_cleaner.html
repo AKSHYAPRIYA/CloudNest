@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Text Cleaner - CloudNest</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .tool-page {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .tool-header p {
+            color: #6b7280;
+        }
+
+        .tool-box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 300px;
+            padding: 15px;
+            box-sizing: border-box;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            resize: vertical;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 25px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            text-decoration: none;
+            color: #2563eb;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="tool-page">
+
+    <a href="{{ url_for('text_tools') }}" class="back">
+        ← Back to Text Tools
+    </a>
+
+    <div class="tool-header">
+        <h1>🧽 Text Cleaner</h1>
+        <p>Remove unnecessary spaces and empty lines from text.</p>
+    </div>
+
+    <div class="tool-box">
+
+        <form method="POST">
+
+            <textarea name="text"
+                      placeholder="Enter your text here..."
+                      required></textarea>
+
+            <button type="submit">
+                Clean Text
+            </button>
+
+        </form>
+
+        {% if cleaned_text is not none %}
+
+        <div class="result">
+
+            <h3>Cleaned Text</h3>
+
+            <textarea readonly>{{ cleaned_text }}</textarea>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

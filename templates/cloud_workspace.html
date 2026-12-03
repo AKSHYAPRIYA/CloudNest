@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Workspace | CloudNest</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='css/sidebar.css') }}">
+    <style>
+        .workspace-main { padding: 35px; }
+        .workspace-header { margin-bottom: 28px; }
+        .workspace-header h1 { margin-bottom: 8px; }
+        .workspace-header p { opacity: .7; }
+        .workspace-panel {
+            background: rgba(255,255,255,.08);
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 18px;
+            padding: 26px;
+            margin-bottom: 24px;
+        }
+        .upload-box {
+            border: 2px dashed rgba(100,116,139,.45);
+            border-radius: 14px;
+            padding: 34px 18px;
+            text-align: center;
+            cursor: pointer;
+            margin: 18px 0;
+        }
+        .upload-box:hover { border-color: #3167ee; }
+        .upload-icon { font-size: 42px; margin-bottom: 10px; }
+        .file-input { display: none; }
+        .workspace-submit, .file-action {
+            display: inline-block;
+            border: 0;
+            border-radius: 9px;
+            padding: 10px 16px;
+            cursor: pointer;
+            text-decoration: none;
+            font: inherit;
+        }
+        .workspace-submit { background: #2864ed; color: white; }
+        .file-action { background: rgba(100,116,139,.12); color: inherit; }
+        .file-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(100,116,139,.18);
+        }
+        .file-row:last-child { border-bottom: 0; }
+        .file-name { font-weight: 600; overflow-wrap: anywhere; }
+        .file-size { opacity: .65; font-size: 13px; margin-top: 4px; }
+        .file-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+        .message {
+            padding: 12px 15px;
+            border-radius: 10px;
+            background: rgba(34,197,94,.1);
+            margin-bottom: 18px;
+        }
+        .empty-state { text-align: center; padding: 35px 10px; opacity: .7; }
+        @media (max-width: 700px) {
+            .workspace-main { padding: 20px; }
+            .file-row { align-items: flex-start; flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    {% include 'partials/sidebar.html' %}
+
+    <main class="dashboard-main workspace-main">
+        <header class="workspace-header">
+            <h1>☁️ Cloud Workspace</h1>
+            <p>Your files, available anywhere.</p>
+        </header>
+
+        {% if message %}
+            <div class="message">{{ message }}</div>
+        {% endif %}
+
+        <section class="workspace-panel">
+            <h2>📤 Upload a file</h2>
+            <form method="POST" action="{{ url_for('cloud_workspace') }}" enctype="multipart/form-data">
+                <label class="upload-box" for="workspace_file">
+                    <div class="upload-icon">☁️</div>
+                    <h3>Choose a file from your computer</h3>
+                    <p id="selectedFile">No file selected</p>
+                </label>
+                <input class="file-input" type="file" id="workspace_file" name="workspace_file" required>
+                <button class="workspace-submit" type="submit">Upload to Workspace</button>
+            </form>
+        </section>
+
+        <section class="workspace-panel">
+            <h2>📁 My Files</h2>
+            {% if workspace_files %}
+                {% for file in workspace_files %}
+                    <div class="file-row">
+                        <div>
+                            <div class="file-name">📄 {{ file.name }}</div>
+                            <div class="file-size">{{ file.size }} bytes</div>
+                        </div>
+                        <div class="file-actions">
+                            <a class="file-action" href="{{ url_for('download_workspace_file', filename=file.name) }}">⬇️ Download</a>
+                            <form method="POST"
+                                  action="{{ url_for('delete_workspace_file', filename=file.name) }}"
+                                  onsubmit="return confirm('Are you sure you want to delete this file?');">
+                                <button class="file-action" type="submit">🗑️ Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state">
+                    <div style="font-size:42px;">📂</div>
+                    <h3>No files uploaded yet</h3>
+                    <p>Upload your first file to see it here.</p>
+                </div>
+            {% endif %}
+        </section>
+    </main>
+</div>
+
+<script>
+    const workspaceInput = document.getElementById("workspace_file");
+    const selectedFileLabel = document.getElementById("selectedFile");
+
+    workspaceInput.addEventListener("change", function () {
+        selectedFileLabel.textContent = this.files.length
+            ? "Selected: " + this.files[0].name
+            : "No file selected";
+    });
+</script>
+</body>
+</html>

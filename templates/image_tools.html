@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Image Tools | CloudNest</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='css/sidebar.css') }}">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+
+    {% include 'partials/sidebar.html' %}
+
+
+
+    <!-- ==========================================
+         MAIN CONTENT
+    =========================================== -->
+
+    <main class="dashboard-main">
+
+
+        <!-- HEADER -->
+
+        <header class="dashboard-header">
+
+            <div>
+
+                <h1>
+                    Image Tools 🖼️
+                </h1>
+
+
+                <p>
+                    Edit, resize, compress and convert your images.
+                </p>
+
+            </div>
+
+
+            <div class="user-avatar">
+
+                {{ name[0]|upper }}
+
+            </div>
+
+        </header>
+
+
+
+        <!-- ==========================================
+             IMAGE TOOLS SECTION
+        =========================================== -->
+
+        <section class="tools-section">
+
+
+            <div class="section-title">
+
+                <h2>
+                    Image Tools
+                </h2>
+
+
+                <p>
+                    Choose a tool to work with your image files.
+                </p>
+
+            </div>
+
+
+
+            <!-- ==========================================
+                 TOOLS GRID
+            =========================================== -->
+
+            <div class="tools-grid pdf-tools-grid">
+
+
+                <!-- ==================================
+                     1. RESIZE IMAGE
+                =================================== -->
+
+                <div class="tool-card">
+
+                    <div class="tool-icon">
+                        📐
+                    </div>
+
+
+                    <h3>
+                        Resize Image
+                    </h3>
+
+
+                    <p>
+                        Change image width and height while
+                        maintaining quality.
+                    </p>
+
+
+                    <a href="{{ url_for('resize_image') }}">
+
+                        <button>
+                            Open Tool →
+                        </button>
+
+                    </a>
+
+                </div>
+
+
+
+                <!-- ==================================
+                     2. COMPRESS IMAGE
+                =================================== -->
+
+                <div class="tool-card">
+
+                    <div class="tool-icon">
+                        🗜️
+                    </div>
+
+
+                    <h3>
+                        Compress Image
+                    </h3>
+
+
+                    <p>
+                        Reduce image file size while preserving
+                        good visual quality.
+                    </p>
+
+
+                    <a href="{{ url_for('compress_image') }}">
+
+                        <button>
+                            Open Tool →
+                        </button>
+
+                    </a>
+
+                </div>
+
+
+
+                <!-- ==================================
+                     3. CONVERT IMAGE
+                =================================== -->
+
+                <div class="tool-card">
+
+                    <div class="tool-icon">
+                        🔄
+                    </div>
+
+
+                    <h3>
+                        Convert Image
+                    </h3>
+
+
+                    <p>
+                        Convert images between JPG, PNG and WEBP.
+                    </p>
+
+
+                    <a href="{{ url_for('convert_image') }}">
+
+                        <button>
+                            Open Tool →
+                        </button>
+
+                    </a>
+
+                </div>
+
+
+
+                <!-- ==================================
+                     4. CROP IMAGE
+                =================================== -->
+
+                <div class="tool-card">
+
+                    <div class="tool-icon">
+                        ✂️
+                    </div>
+
+
+                    <h3>
+                        Crop Image
+                    </h3>
+
+
+                    <p>
+                        Crop your image to the size and area
+                        you need.
+                    </p>
+
+
+                    <a href="{{ url_for('crop_image') }}">
+
+                        <button>
+                            Open Tool →
+                        </button>
+
+                    </a>
+
+                </div>
+
+
+
+                <!-- ==================================
+                     5. ROTATE IMAGE
+                =================================== -->
+
+                <div class="tool-card">
+
+                    <div class="tool-icon">
+                        🔃
+                    </div>
+
+
+                    <h3>
+                        Rotate Image
+                    </h3>
+
+
+                    <p>
+                        Rotate images by 90°, 180° or 270°.
+                    </p>
+
+
+                    <a href="{{ url_for('rotate_image') }}">
+
+                        <button>
+                            Open Tool →
+                        </button>
+
+                    </a>
+
+                </div>
+
+
+
+                <!-- ==================================
+                     6. IMAGE TO TEXT
+                =================================== -->
+
+                <div class="tool-card">
+
+                    <div class="tool-icon">
+                        🔤
+                    </div>
+
+
+                    <h3>
+                        Image to Text
+                    </h3>
+
+
+                    <p>
+                        Extract readable text from images
+                        using OCR technology.
+                    </p>
+
+
+                    <a href="{{ url_for('image_to_text') }}">
+
+                        <button>
+                            Open Tool →
+                        </button>
+
+                    </a>
+
+                </div>
+
+
+
+                <!-- ==================================
+                     7. ADD WATERMARK
+                =================================== -->
+
+                <div class="tool-card">
+
+                    <div class="tool-icon">
+                        💧
+                    </div>
+
+
+                    <h3>
+                        Add Watermark
+                    </h3>
+
+
+                    <p>
+                        Add text or watermark information
+                        to your images.
+                    </p>
+
+
+                    <a href="{{ url_for('add_watermark') }}">
+
+                        <button>
+                            Open Tool →
+                        </button>
+
+                    </a>
+
+                </div>
+
+
+
+                <!-- ==================================
+                     8. IMAGE FILTERS
+                =================================== -->
+
+                <div class="tool-card">
+
+                    <div class="tool-icon">
+                        🎨
+                    </div>
+
+
+                    <h3>
+                        Image Filters
+                    </h3>
+
+
+                    <p>
+                        Apply useful filters and basic
+                        image enhancements.
+                    </p>
+
+
+                    <a href="{{ url_for('image_filters') }}">
+
+                        <button>
+                            Open Tool →
+                        </button>
+
+                    </a>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

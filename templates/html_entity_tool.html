@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HTML Entity Tool - CloudNest</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .tool-page {
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .tool-container {
+            width: 100%;
+            max-width: 850px;
+        }
+
+        .tool-back {
+            display: inline-block;
+            margin-bottom: 25px;
+            text-decoration: none;
+            color: #2563eb;
+            font-weight: 600;
+        }
+
+        .tool-page .dashboard-header {
+            margin-bottom: 30px;
+        }
+
+        .entity-box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .entity-box label {
+            display: block;
+            font-weight: bold;
+            margin: 15px 0 10px;
+        }
+
+        .entity-box select,
+        .entity-box textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 9px;
+        }
+
+        .entity-box textarea {
+            height: 250px;
+            resize: vertical;
+        }
+
+        .entity-box button {
+            margin-top: 15px;
+            padding: 12px 22px;
+            border: 0;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+        }
+
+        .entity-box button:hover {
+            background: #1d4ed8;
+        }
+
+        .result {
+            margin-top: 25px;
+        }
+
+        @media(max-width: 600px) {
+            .entity-box {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="tool-page">
+
+    <div class="tool-container">
+
+        <a href="{{ url_for('developer_tools') }}" class="tool-back">
+            ← Back to Developer Tools
+        </a>
+
+        <header class="dashboard-header">
+            <div>
+                <h1>🏷️ HTML Entity Encoder / Decoder</h1>
+                <p>Convert special HTML characters into entities and back.</p>
+            </div>
+
+            <div class="user-avatar">
+                {{ name[0]|upper }}
+            </div>
+        </header>
+
+        <div class="entity-box">
+
+            <form method="POST">
+
+                <label>Operation</label>
+
+                <select name="operation">
+                    <option value="encode">Encode HTML</option>
+                    <option value="decode">Decode HTML</option>
+                </select>
+
+                <label>Enter Text</label>
+
+                <textarea
+                    name="text"
+                    placeholder="Enter HTML or text..."
+                >{{ request.form.get('text','') }}</textarea>
+
+                <button type="submit">⚡ Process</button>
+
+            </form>
+
+            {% if result %}
+            <div class="result">
+
+                <label>Result</label>
+
+                <textarea id="result" readonly>{{ result }}</textarea>
+
+                <button onclick="copyResult()" type="button">
+                    📋 Copy Result
+                </button>
+
+            </div>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</main>
+
+<script>
+function copyResult() {
+    navigator.clipboard.writeText(
+        document.getElementById("result").value
+    ).then(function () {
+        alert("Result copied!");
+    });
+}
+</script>
+
+</body>
+</html>

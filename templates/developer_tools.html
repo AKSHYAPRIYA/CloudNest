@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Developer Tools - CloudNest</title>
+
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='css/sidebar.css') }}">
+      
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #222;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 250px;
+            background: #111827;
+            color: white;
+            padding: 25px 15px;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            overflow-y: auto;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .nav-title {
+            font-size: 12px;
+            color: #9ca3af;
+            margin: 20px 10px 8px;
+            text-transform: uppercase;
+        }
+
+        .nav-item {
+            display: block;
+            text-decoration: none;
+            color: #d1d5db;
+            padding: 12px 14px;
+            margin: 5px 0;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .nav-item:hover {
+            background: #1f2937;
+            color: white;
+        }
+
+        .nav-item.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        /* MAIN */
+        .main {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            padding: 35px;
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #6b7280;
+            font-size: 16px;
+        }
+
+        /* TOOLS GRID */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .tool-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            min-height: 220px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        .tool-icon {
+            width: 55px;
+            height: 55px;
+            background: #eef2ff;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 18px;
+        }
+
+        .tool-card h2 {
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .tool-card p {
+            color: #6b7280;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .tool-btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #2563eb;
+            color: white;
+            text-align: center;
+            padding: 11px 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .tool-btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1100px) {
+            .tools-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .sidebar {
+                width: 200px;
+            }
+
+            .main {
+                margin-left: 200px;
+                width: calc(100% - 200px);
+                padding: 20px;
+            }
+
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    {% include 'partials/sidebar.html' %}
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <div class="header">
+            <h1>💻 Developer Tools</h1>
+
+            <p>
+                Powerful developer utilities for formatting, encoding,
+                hashing, testing and generating data.
+            </p>
+        </div>
+
+
+        <!-- TOOLS -->
+        <div class="tools-grid">
+
+            <!-- 1 -->
+            <div class="tool-card">
+
+                <div>
+                    <div class="tool-icon">🧩</div>
+
+                    <h2>JSON Formatter</h2>
+
+                    <p>
+                        Format and validate JSON data with proper
+                        indentation and error checking.
+                    </p>
+                </div>
+
+                <a href="{{ url_for('json_formatter') }}" class="tool-btn">
+                    Open Tool →
+                </a>
+
+            </div>
+
+
+            <!-- 2 -->
+            <div class="tool-card">
+
+                <div>
+                    <div class="tool-icon">💻</div>
+
+                    <h2>Code Formatter</h2>
+
+                    <p>
+                        Format source code with clean indentation
+                        and readable structure.
+                    </p>
+                </div>
+
+                <a href="{{ url_for('code_formatter') }}" class="tool-btn">
+                    Open Tool →
+                </a>
+
+            </div>
+
+
+            <!-- 3 -->
+            <div class="tool-card">
+
+                <div>
+                    <div class="tool-icon">🔐</div>
+
+                    <h2>Base64 Tool</h2>
+
+                    <p>
+                        Encode text into Base64 or decode Base64
+                        data back into readable text.
+                    </p>
+                </div>
+
+                <a href="{{ url_for('base64_tool') }}" class="tool-btn">
+                    Open Tool →
+                </a>
+
+            </div>
+
+
+            <!-- 4 -->
+            <div class="tool-card">
+
+                <div>
+                    <div class="tool-icon">🔗</div>
+
+                    <h2>URL Encoder</h2>
+
+                    <p>
+                        Encode special characters in URLs or decode
+                        URL encoded text.
+                    </p>
+                </div>
+
+                <a href="{{ url_for('url_tool') }}" class="tool-btn">
+                    Open Tool →
+                </a>
+
+            </div>
+
+
+            <!-- 5 -->
+            <div class="tool-card">
+
+                <div>
+                    <div class="tool-icon">🏷️</div>
+
+                    <h2>HTML Entity Tool</h2>
+
+                    <p>
+                        Encode special HTML characters into entities
+                        and decode them back.
+                    </p>
+                </div>
+
+                <a href="{{ url_for('html_entity_tool') }}" class="tool-btn">
+                    Open Tool →
+                </a>
+
+            </div>
+
+
+            <!-- 6 -->
+            <div class="tool-card">
+
+                <div>
+                    <div class="tool-icon">🆔</div>
+
+                    <h2>UUID Generator</h2>
+
+                    <p>
+                        Generate unique UUID values quickly for
+                        applications and development projects.
+                    </p>
+                </div>
+
+                <a href="{{ url_for('uuid_generator') }}" class="tool-btn">
+                    Open Tool →
+                </a>
+
+            </div>
+
+
+            <!-- 7 -->
+            <div class="tool-card">
+
+                <div>
+                    <div class="tool-icon">#️⃣</div>
+
+                    <h2>Hash Generator</h2>
+
+                    <p>
+                        Generate MD5, SHA-1, SHA-256 and SHA-512
+                        hash values from text.
+                    </p>
+                </div>
+
+                <a href="{{ url_for('hash_generator') }}" class="tool-btn">
+                    Open Tool →
+                </a>
+
+            </div>
+
+
+            <!-- 8 -->
+            <div class="tool-card">
+
+                <div>
+                    <div class="tool-icon">🔎</div>
+
+                    <h2>Regex Tester</h2>
+
+                    <p>
+                        Test regular expressions and find matching
+                        patterns inside your text.
+                    </p>
+                </div>
+
+                <a href="{{ url_for('regex_tester') }}" class="tool-btn">
+                    Open Tool →
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

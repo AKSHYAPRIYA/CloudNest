@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JSON Formatter - CloudNest</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .tool-page {
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .tool-container {
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .tool-back {
+            display: inline-block;
+            margin-bottom: 25px;
+            text-decoration: none;
+        }
+
+        .tool-page .dashboard-header {
+            margin-bottom: 30px;
+        }
+
+        .json-card {
+            width: 100%;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+            box-sizing: border-box;
+        }
+
+        .json-card label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .json-card textarea {
+            width: 100%;
+            min-height: 300px;
+            padding: 15px;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            resize: vertical;
+            font-family: Consolas, monospace;
+            font-size: 14px;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .json-card textarea:focus {
+            border-color: #2563eb;
+        }
+
+        .button-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+
+        .json-card button {
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            background: #2563eb;
+            color: white;
+        }
+
+        .json-card button:hover {
+            background: #1d4ed8;
+        }
+
+        .json-card .clear-btn {
+            background: #6b7280;
+        }
+
+        .json-card .clear-btn:hover {
+            background: #4b5563;
+        }
+
+        .result {
+            margin-top: 25px;
+        }
+
+        .result textarea {
+            min-height: 300px;
+            background: #f9fafb;
+        }
+
+        .success {
+            background: #ecfdf5;
+            color: #047857;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .error {
+            background: #fef2f2;
+            color: #dc2626;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 600px) {
+            .json-card {
+                padding: 20px;
+            }
+
+            .button-row {
+                flex-direction: column;
+            }
+
+            .json-card button {
+                width: 100%;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<main class="tool-page">
+
+    <div class="tool-container">
+
+        <!-- BACK BUTTON -->
+        <a href="{{ url_for('developer_tools') }}" class="tool-back">
+            ← Back to Developer Tools
+        </a>
+
+        <!-- HEADER -->
+        <header class="dashboard-header">
+
+            <div>
+                <h1>🧩 JSON Formatter & Validator</h1>
+
+                <p>
+                    Format your JSON data and check whether it is valid.
+                </p>
+            </div>
+
+            <div class="user-avatar">
+                {{ name[0]|upper }}
+            </div>
+
+        </header>
+
+        <!-- JSON TOOL -->
+        <section class="json-card">
+
+            <form method="POST">
+
+                <label for="json_text">
+                    Enter JSON
+                </label>
+
+                <textarea
+                    id="json_text"
+                    name="json_text"
+                    placeholder='Example:
+{
+    "name": "CloudNest",
+    "type": "Productivity Platform",
+    "version": "1.0"
+}'
+                >{{ request.form.get('json_text', '') }}</textarea>
+
+                <div class="button-row">
+
+                    <button type="submit">
+                        Format & Validate
+                    </button>
+
+                    <button
+                        type="button"
+                        class="clear-btn"
+                        onclick="clearAll()">
+                        Clear
+                    </button>
+
+                </div>
+
+            </form>
+
+            {% if error %}
+
+                <div class="result">
+
+                    <div class="error">
+                        ❌ Invalid JSON: {{ error }}
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+            {% if formatted_json %}
+
+                <div class="result">
+
+                    <div class="success">
+                        ✅ Valid JSON — Successfully formatted!
+                    </div>
+
+                    <label for="formatted">
+                        Formatted JSON
+                    </label>
+
+                    <textarea id="formatted" readonly>{{ formatted_json }}</textarea>
+
+                    <div class="button-row">
+
+                        <button
+                            type="button"
+                            onclick="copyResult()">
+                            📋 Copy JSON
+                        </button>
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </div>
+
+</main>
+
+<script>
+
+function clearAll() {
+
+    document.getElementById("json_text").value = "";
+
+    const formatted = document.getElementById("formatted");
+
+    if (formatted) {
+        formatted.value = "";
+    }
+
+    window.location.href = "{{ url_for('json_formatter') }}";
+}
+
+
+function copyResult() {
+
+    const result = document.getElementById("formatted");
+
+    if (!result) {
+        return;
+    }
+
+    navigator.clipboard.writeText(result.value)
+        .then(function() {
+            alert("JSON copied successfully!");
+        })
+        .catch(function() {
+            alert("Unable to copy JSON.");
+        });
+
+}
+
+</script>
+
+</body>
+</html>

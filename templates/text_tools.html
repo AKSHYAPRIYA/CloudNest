@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Text Tools - CloudNest</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+    
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='css/sidebar.css') }}">
+      
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* MAIN */
+
+        .main {
+            flex: 1;
+            padding: 35px;
+            box-sizing: border-box;
+        }
+
+        .top-section {
+            margin-bottom: 30px;
+        }
+
+        .top-section h1 {
+            margin: 0;
+            font-size: 32px;
+            color: #111827;
+        }
+
+        .top-section p {
+            color: #6b7280;
+            margin-top: 8px;
+            font-size: 16px;
+        }
+
+        /* TOOL GRID */
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .tool-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+            transition: 0.25s;
+            min-height: 190px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        .tool-icon {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .tool-card h3 {
+            margin: 0 0 8px 0;
+            color: #111827;
+            font-size: 20px;
+        }
+
+        .tool-card p {
+            margin: 0;
+            color: #6b7280;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .tool-button {
+            display: inline-block;
+            margin-top: 20px;
+            text-align: center;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            padding: 11px 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .tool-button:hover {
+            background: #1d4ed8;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1100px) {
+            .tools-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .main {
+                padding: 20px;
+            }
+
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    {% include 'partials/sidebar.html' %}
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <div class="top-section">
+
+            <h1>📝 Text Tools</h1>
+
+            <p>
+                Simple and powerful tools to format, clean,
+                convert and manage your text.
+            </p>
+
+        </div>
+
+
+        <!-- TOOLS -->
+
+        <div class="tools-grid">
+
+
+            <!-- 1 TEXT FORMATTER -->
+
+            <div class="tool-card">
+
+                <div>
+
+                    <div class="tool-icon">
+                        ✨
+                    </div>
+
+                    <h3>
+                        Text Formatter
+                    </h3>
+
+                    <p>
+                        Clean and format text by removing
+                        unnecessary spaces and improving
+                        line formatting.
+                    </p>
+
+                </div>
+
+                <a href="{{ url_for('text_formatter') }}"
+                   class="tool-button">
+                    Open Tool →
+                </a>
+
+            </div>
+
+
+            <!-- 2 WORD COUNTER -->
+
+            <div class="tool-card">
+
+                <div>
+
+                    <div class="tool-icon">
+                        🔢
+                    </div>
+
+                    <h3>
+                        Word Counter
+                    </h3>
+
+                    <p>
+                        Count words, characters, lines
+                        and sentences in your text.
+                    </p>
+
+                </div>
+
+                <a href="{{ url_for('word_counter') }}"
+                   class="tool-button">
+                    Open Tool →
+                </a>
+
+            </div>
+
+
+            <!-- 3 CASE CONVERTER -->
+
+            <div class="tool-card">
+
+                <div>
+
+                    <div class="tool-icon">
+                        🔠
+                    </div>
+
+                    <h3>
+                        Case Converter
+                    </h3>
+
+                    <p>
+                        Convert text into uppercase,
+                        lowercase, title case or sentence case.
+                    </p>
+
+                </div>
+
+                <a href="{{ url_for('case_converter') }}"
+                   class="tool-button">
+                    Open Tool →
+                </a>
+
+            </div>
+
+
+            <!-- 4 REMOVE DUPLICATE LINES -->
+
+            <div class="tool-card">
+
+                <div>
+
+                    <div class="tool-icon">
+                        🧹
+                    </div>
+
+                    <h3>
+                        Remove Duplicate Lines
+                    </h3>
+
+                    <p>
+                        Automatically find and remove
+                        repeated lines from your text.
+                    </p>
+
+                </div>
+
+                <a href="{{ url_for('remove_duplicate_lines') }}"
+                   class="tool-button">
+                    Open Tool →
+                </a>
+
+            </div>
+
+
+            <!-- 5 TEXT CLEANER -->
+
+            <div class="tool-card">
+
+                <div>
+
+                    <div class="tool-icon">
+                        🧽
+                    </div>
+
+                    <h3>
+                        Text Cleaner
+                    </h3>
+
+                    <p>
+                        Remove unwanted spaces, empty lines
+                        and unnecessary formatting.
+                    </p>
+
+                </div>
+
+                <a href="{{ url_for('text_cleaner') }}"
+                   class="tool-button">
+                    Open Tool →
+                </a>
+
+            </div>
+
+
+            <!-- 6 FIND & REPLACE -->
+
+            <div class="tool-card">
+
+                <div>
+
+                    <div class="tool-icon">
+                        🔎
+                    </div>
+
+                    <h3>
+                        Find & Replace
+                    </h3>
+
+                    <p>
+                        Quickly find specific words or text
+                        and replace them with new content.
+                    </p>
+
+                </div>
+
+                <a href="{{ url_for('find_replace') }}"
+                   class="tool-button">
+                    Open Tool →
+                </a>
+
+            </div>
+
+
+            <!-- 7 TEXT TO PDF -->
+
+            <div class="tool-card">
+
+                <div>
+
+                    <div class="tool-icon">
+                        📄
+                    </div>
+
+                    <h3>
+                        Text → PDF
+                    </h3>
+
+                    <p>
+                        Convert your text into a downloadable
+                        PDF document.
+                    </p>
+
+                </div>
+
+                <a href="{{ url_for('text_to_pdf') }}"
+                   class="tool-button">
+                    Open Tool →
+                </a>
+
+            </div>
+
+
+            <!-- 8 TEXT TO WORD -->
+
+            <div class="tool-card">
+
+                <div>
+
+                    <div class="tool-icon">
+                        📝
+                    </div>
+
+                    <h3>
+                        Text → Word
+                    </h3>
+
+                    <p>
+                        Convert your text into an editable
+                        Microsoft Word document.
+                    </p>
+
+                </div>
+
+                <a href="{{ url_for('text_to_word') }}"
+                   class="tool-button">
+                    Open Tool →
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

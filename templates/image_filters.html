@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Image Filters | CloudNest</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .tool-page {
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .tool-container {
+            width: 100%;
+            max-width: 850px;
+        }
+
+        .tool-back {
+            display: inline-block;
+            margin-bottom: 25px;
+            text-decoration: none;
+        }
+
+        .tool-page .dashboard-header {
+            margin-bottom: 30px;
+        }
+
+        .tool-page .tool-card {
+            width: 100%;
+            max-width: 700px;
+            margin: 0 auto;
+            box-sizing: border-box;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<main class="tool-page">
+
+    <div class="tool-container">
+
+        <!-- BACK BUTTON -->
+        <a href="{{ url_for('image_tools') }}" class="tool-back">
+            ← Back to Image Tools
+        </a>
+
+        <!-- HEADER -->
+        <header class="dashboard-header">
+
+            <div>
+
+                <h1>Image Filters 🎨</h1>
+
+                <p>
+                    Apply creative filters to your images.
+                </p>
+
+            </div>
+
+            <div class="user-avatar">
+                {{ name[0]|upper }}
+            </div>
+
+        </header>
+
+        <!-- TOOL CONTENT -->
+        <section class="tools-section">
+
+            <div class="section-title">
+
+                <h2>Image Filters</h2>
+
+                <p>
+                    Upload an image and select a filter.
+                </p>
+
+            </div>
+
+            <div class="tool-card">
+
+                <div class="tool-icon">
+                    🎨
+                </div>
+
+                <h3>Apply Image Filter</h3>
+
+                <p>
+                    Choose a filter and transform your image.
+                </p>
+
+                <form method="POST"
+                      action="{{ url_for('image_filters') }}"
+                      enctype="multipart/form-data">
+
+                    <!-- IMAGE -->
+                    <div style="margin-top:25px;text-align:left;">
+
+                        <label for="image_file">
+                            <strong>Select Image</strong>
+                        </label>
+
+                        <input
+                            type="file"
+                            id="image_file"
+                            name="image_file"
+                            accept=".jpg,.jpeg,.png,.webp"
+                            required
+                            style="
+                                display:block;
+                                width:100%;
+                                margin-top:10px;
+                                padding:12px;
+                                border:1px solid #ccc;
+                                border-radius:8px;
+                                box-sizing:border-box;
+                            "
+                        >
+
+                    </div>
+
+                    <!-- FILTER -->
+                    <div style="margin-top:20px;text-align:left;">
+
+                        <label for="filter">
+                            <strong>Select Filter</strong>
+                        </label>
+
+                        <select
+                            id="filter"
+                            name="filter"
+                            required
+                            style="
+                                display:block;
+                                width:100%;
+                                margin-top:10px;
+                                padding:12px;
+                                border:1px solid #ccc;
+                                border-radius:8px;
+                                box-sizing:border-box;
+                                background:white;
+                            "
+                        >
+
+                            <option value="grayscale">
+                                Grayscale
+                            </option>
+
+                            <option value="blur">
+                                Blur
+                            </option>
+
+                            <option value="sharpen">
+                                Sharpen
+                            </option>
+
+                            <option value="brightness">
+                                Brightness
+                            </option>
+
+                            <option value="contrast">
+                                Contrast
+                            </option>
+
+                            <option value="sepia">
+                                Sepia
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- INFO -->
+                    <div style="
+                        margin-top:20px;
+                        padding:15px;
+                        background:#f5f5f5;
+                        border-radius:8px;
+                        text-align:left;
+                    ">
+
+                        <p style="margin:0;">
+                            💡 Choose a filter and click
+                            <strong>Apply Filter</strong>.
+                        </p>
+
+                    </div>
+
+                    <!-- BUTTON -->
+                    <button
+                        type="submit"
+                        style="
+                            margin-top:25px;
+                            padding:12px 25px;
+                            border:none;
+                            border-radius:8px;
+                            cursor:pointer;
+                        "
+                    >
+                        🎨 Apply Filter →
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+</body>
+</html>

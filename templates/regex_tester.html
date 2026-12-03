@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Regex Tester - CloudNest</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .tool-page {
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .tool-container {
+            width: 100%;
+            max-width: 850px;
+        }
+
+        .tool-back {
+            display: inline-block;
+            margin-bottom: 25px;
+            text-decoration: none;
+            color: #2563eb;
+            font-weight: 600;
+        }
+
+        .tool-page .dashboard-header {
+            margin-bottom: 30px;
+        }
+
+        .regex-box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .regex-box label {
+            display: block;
+            font-weight: bold;
+            margin: 15px 0 10px;
+        }
+
+        .regex-box input,
+        .regex-box textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 9px;
+        }
+
+        .regex-box textarea {
+            height: 250px;
+            resize: vertical;
+        }
+
+        .regex-box button {
+            margin-top: 15px;
+            padding: 12px 22px;
+            border: 0;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+        }
+
+        .regex-box button:hover {
+            background: #1d4ed8;
+        }
+
+        .error {
+            margin-top: 20px;
+            padding: 12px;
+            background: #fee2e2;
+            color: #dc2626;
+            border-radius: 8px;
+        }
+
+        .success {
+            margin-top: 20px;
+            padding: 12px;
+            background: #ecfdf5;
+            color: #047857;
+            border-radius: 8px;
+        }
+
+        .matches {
+            margin-top: 20px;
+            background: #f9fafb;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .match {
+            padding: 10px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            margin: 7px 0;
+            font-family: Consolas, monospace;
+            overflow-wrap: anywhere;
+        }
+
+        @media(max-width: 600px) {
+            .regex-box {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="tool-page">
+
+    <div class="tool-container">
+
+        <a href="{{ url_for('developer_tools') }}" class="tool-back">
+            ← Back to Developer Tools
+        </a>
+
+        <header class="dashboard-header">
+            <div>
+                <h1>🔎 Regex Tester</h1>
+                <p>Test regular expressions and find matching patterns.</p>
+            </div>
+
+            <div class="user-avatar">
+                {{ name[0]|upper }}
+            </div>
+        </header>
+
+        <div class="regex-box">
+
+            <form method="POST">
+
+                <label>Regular Expression</label>
+
+                <input
+                    type="text"
+                    name="pattern"
+                    placeholder="Example: \d+"
+                    value="{{ request.form.get('pattern','') }}"
+                >
+
+                <label>Test Text</label>
+
+                <textarea
+                    name="test_text"
+                    placeholder="Enter text to test..."
+                >{{ request.form.get('test_text','') }}</textarea>
+
+                <button type="submit">
+                    🔍 Test Regex
+                </button>
+
+            </form>
+
+            {% if error %}
+
+            <div class="error">
+                ❌ {{ error }}
+            </div>
+
+            {% endif %}
+
+            {% if matches is not none and matches is defined %}
+
+            <div class="success">
+                ✅ Regex tested successfully — {{ matches|length }} match(es) found.
+            </div>
+
+            <div class="matches">
+
+                <h3>Matches</h3>
+
+                {% if matches %}
+
+                    {% for match in matches %}
+
+                    <div class="match">
+                        {{ match }}
+                    </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <p style="margin-top:15px;color:#6b7280;">
+                        No matches found.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>

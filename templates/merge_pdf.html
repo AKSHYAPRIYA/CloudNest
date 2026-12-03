@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Merge PDF | CloudNest</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .tool-page {
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .tool-container {
+            width: 100%;
+            max-width: 850px;
+        }
+
+        .tool-back {
+            display: inline-block;
+            margin-bottom: 25px;
+            text-decoration: none;
+        }
+
+        .tool-page .dashboard-header {
+            margin-bottom: 30px;
+        }
+
+        .tool-page .ai-agent-card {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        #selected-files {
+            margin-top: 15px;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="tool-page">
+
+    <div class="tool-container">
+
+        <a href="/pdf-tools" class="tool-back">
+            ← Back to PDF Tools
+        </a>
+
+        <header class="dashboard-header">
+
+            <div>
+                <h1>Merge PDF 🔗</h1>
+                <p>Combine multiple PDF files into one document.</p>
+            </div>
+
+            <div class="user-avatar">
+                {{ name[0]|upper }}
+            </div>
+
+        </header>
+
+        <section class="ai-agent-card">
+
+            <span class="ai-badge">
+                📄 PDF TOOL
+            </span>
+
+            <h2>Combine your PDF files</h2>
+
+            <p>
+                Select two or more PDF files. CloudNest will combine
+                them in the order you select them.
+            </p>
+
+            <form method="POST"
+                  action="{{ url_for('merge_pdf') }}"
+                  enctype="multipart/form-data">
+
+                <div class="upload-box">
+
+                    <div class="tool-icon">📁</div>
+
+                    <h3>Select PDF files</h3>
+
+                    <p>You can select multiple PDF files.</p>
+
+                    <input
+                        type="file"
+                        id="pdf_files"
+                        name="pdf_files"
+                        accept=".pdf,application/pdf"
+                        multiple
+                        required
+                    >
+
+                    <div id="selected-files"></div>
+
+                </div>
+
+                <button type="submit" class="ai-button">
+                    🔗 Merge PDFs
+                </button>
+
+            </form>
+
+        </section>
+
+    </div>
+
+</main>
+
+<script>
+    const fileInput = document.getElementById("pdf_files");
+    const selectedFiles = document.getElementById("selected-files");
+
+    fileInput.addEventListener("change", function () {
+
+        selectedFiles.innerHTML = "";
+
+        if (this.files.length === 0) {
+            return;
+        }
+
+        const heading = document.createElement("p");
+
+        heading.innerHTML =
+            "<strong>" + this.files.length +
+            " PDF file(s) selected</strong>";
+
+        selectedFiles.appendChild(heading);
+
+        for (let i = 0; i < this.files.length; i++) {
+
+            const fileItem = document.createElement("p");
+
+            fileItem.textContent =
+                "📄 " + (i + 1) + ". " + this.files[i].name;
+
+            selectedFiles.appendChild(fileItem);
+        }
+    });
+</script>
+
+</body>
+</html>

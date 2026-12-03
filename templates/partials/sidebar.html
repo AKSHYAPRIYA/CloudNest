@@ -1,0 +1,62 @@
+
+<!-- COMMON CLOUDNEST SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+        ☁ CloudNest
+    </div>
+
+    <a href="{{ url_for('dashboard') }}"
+       class="nav-item {% if request.endpoint == 'dashboard' %}active{% endif %}">
+        🏠 Dashboard
+    </a>
+
+    <a href="{{ url_for('pdf_tools') }}"
+       class="nav-item {% if request.endpoint == 'pdf_tools' %}active{% endif %}">
+        📄 PDF & Documents
+    </a>
+
+    <a href="{{ url_for('image_tools') }}"
+       class="nav-item {% if request.endpoint == 'image_tools' %}active{% endif %}">
+        🖼️ Image Tools
+    </a>
+
+    <a href="{{ url_for('text_tools') }}"
+       class="nav-item {% if request.endpoint == 'text_tools' %}active{% endif %}">
+        📝 Text Tools
+    </a>
+
+    <a href="{{ url_for('developer_tools') }}"
+       class="nav-item {% if request.endpoint == 'developer_tools' %}active{% endif %}">
+        💻 Developer Tools
+    </a>
+
+    <a href="{{ url_for('ai_agent') }}"
+       class="nav-item {% if request.endpoint == 'ai_agent' %}active{% endif %}">
+        🤖 Agentic AI
+    </a>
+
+    <a href="{{ url_for('cloud_workspace') }}"
+       class="nav-item {% if request.endpoint == 'cloud_workspace' %}active{% endif %}">
+        ☁️ Cloud Workspace
+    </a>
+
+    <a href="{{ url_for('favorites') }}" class="nav-item">
+        ⭐ Favorites
+    </a>
+
+    <a href="{{ url_for('history') }}" class="nav-item">
+        🕘 History
+    </a>
+
+    <a href="{{ url_for('settings') }}" class="nav-item">
+        ⚙️ Settings
+    </a>
+
+    <a href="{{ url_for('logout') }}"
+       class="nav-item logout">
+        🚪 Logout
+    </a>
+
+</aside>

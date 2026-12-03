@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Split PDF | CloudNest</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .tool-page {
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .tool-container {
+            width: 100%;
+            max-width: 850px;
+        }
+
+        .tool-back {
+            display: inline-block;
+            margin-bottom: 25px;
+            text-decoration: none;
+        }
+
+        .tool-page .dashboard-header {
+            margin-bottom: 30px;
+        }
+
+        .tool-page .ai-agent-card {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .page-range {
+            display: flex;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .page-range > div {
+            flex: 1;
+        }
+
+        .page-range input {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        @media (max-width: 600px) {
+            .page-range {
+                flex-direction: column;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<main class="tool-page">
+
+    <div class="tool-container">
+
+        <a href="{{ url_for('pdf_tools') }}" class="tool-back">
+            ← Back to PDF Tools
+        </a>
+
+        <header class="dashboard-header">
+
+            <div>
+                <h1>Split PDF ✂️</h1>
+
+                <p>
+                    Extract selected pages from your PDF document.
+                </p>
+            </div>
+
+            <div class="user-avatar">
+                {{ name[0]|upper }}
+            </div>
+
+        </header>
+
+        <section class="ai-agent-card">
+
+            <span class="ai-badge">
+                📄 PDF TOOL
+            </span>
+
+            <h2>Split your PDF</h2>
+
+            <p>
+                Upload a PDF and choose the page range you want
+                to extract into a new PDF file.
+            </p>
+
+            <form method="POST"
+                  action="{{ url_for('split_pdf') }}"
+                  enctype="multipart/form-data">
+
+                <div class="upload-box">
+
+                    <div class="tool-icon">
+                        📁
+                    </div>
+
+                    <h3>Select a PDF file</h3>
+
+                    <p>Upload one PDF document.</p>
+
+                    <input
+                        type="file"
+                        name="pdf_file"
+                        accept=".pdf,application/pdf"
+                        required
+                    >
+
+                </div>
+
+                <div class="page-range">
+
+                    <div>
+
+                        <label for="start_page">
+                            Start Page
+                        </label>
+
+                        <input
+                            type="number"
+                            id="start_page"
+                            name="start_page"
+                            min="1"
+                            placeholder="Example: 1"
+                            required
+                        >
+
+                    </div>
+
+                    <div>
+
+                        <label for="end_page">
+                            End Page
+                        </label>
+
+                        <input
+                            type="number"
+                            id="end_page"
+                            name="end_page"
+                            min="1"
+                            placeholder="Example: 5"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+                <button type="submit" class="ai-button">
+                    ✂️ Split PDF
+                </button>
+
+            </form>
+
+        </section>
+
+    </div>
+
+</main>
+
+</body>
+</html>

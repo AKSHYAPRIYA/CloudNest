@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Word to PDF | CloudNest</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .tool-page {
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .tool-container {
+            width: 100%;
+            max-width: 850px;
+        }
+
+        .tool-back {
+            display: inline-block;
+            margin-bottom: 25px;
+            text-decoration: none;
+        }
+
+        .tool-page .dashboard-header {
+            margin-bottom: 30px;
+        }
+
+        .tool-page .ai-agent-card {
+            width: 100%;
+            box-sizing: border-box;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<main class="tool-page">
+
+    <div class="tool-container">
+
+        <a href="{{ url_for('pdf_tools') }}" class="tool-back">
+            ← Back to PDF Tools
+        </a>
+
+        <header class="dashboard-header">
+
+            <div>
+                <h1>Word → PDF 📄</h1>
+
+                <p>
+                    Convert Word documents into PDF files.
+                </p>
+            </div>
+
+            <div class="user-avatar">
+                {{ name[0]|upper }}
+            </div>
+
+        </header>
+
+        <section class="ai-agent-card">
+
+            <span class="ai-badge">
+                📄 DOCUMENT CONVERTER
+            </span>
+
+            <h2>Convert Word to PDF</h2>
+
+            <p>
+                Upload a Word document and CloudNest
+                will convert it into a PDF file.
+            </p>
+
+            <form method="POST"
+                  action="{{ url_for('word_to_pdf') }}"
+                  enctype="multipart/form-data">
+
+                <div class="upload-box">
+
+                    <div class="tool-icon">
+                        📝
+                    </div>
+
+                    <h3>Select a Word document</h3>
+
+                    <p>Supported format: DOCX</p>
+
+                    <input
+                        type="file"
+                        name="word_file"
+                        accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                        required
+                    >
+
+                </div>
+
+                <button type="submit" class="ai-button">
+                    📄 Convert to PDF
+                </button>
+
+            </form>
+
+        </section>
+
+    </div>
+
+</main>
+
+</body>
+</html>

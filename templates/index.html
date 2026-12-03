@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CloudNest | Cloud Productivity Platform</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .login-btn,
+        .primary-btn,
+        .secondary-btn {
+            display: inline-block;
+            text-decoration: none;
+            text-align: center;
+            cursor: pointer;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+
+        <div class="logo">
+            ☁️ CloudNest
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="#applications">Applications</a>
+            <a href="#ai-agent">AI Agent</a>
+            <a href="#workspace">Workspace</a>
+            <a href="{{ url_for('login') }}" class="login-btn">Login</a>
+        </div>
+
+    </nav>
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <p class="tagline">
+                ☁️ CLOUD + 🤖 AGENTIC AI
+            </p>
+
+            <h1>
+                One Platform.<br>
+                <span>Multiple Possibilities.</span>
+            </h1>
+
+            <p class="hero-text">
+                CloudNest is a cloud-based productivity platform
+                that brings powerful productivity tools together
+                with intelligent Agentic AI.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="{{ url_for('ai_agent') }}" class="primary-btn">
+                    Start with AI Agent →
+                </a>
+
+                <a href="#applications" class="secondary-btn">
+                    Explore Applications
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Applications -->
+    <section class="applications" id="applications">
+
+        <div class="section-heading">
+
+            <p>PRODUCTIVITY TOOLS</p>
+
+            <h2>
+                Everything you need,<br>
+                <span>in one place.</span>
+            </h2>
+
+        </div>
+
+
+        <div class="app-grid">
+
+            <div class="app-card">
+                <div class="icon">📄</div>
+                <h3>PDF & Documents</h3>
+                <p>
+                    Merge, split, compress and convert
+                    your documents easily.
+                </p>
+            </div>
+
+
+            <div class="app-card">
+                <div class="icon">🖼️</div>
+                <h3>Image Tools</h3>
+                <p>
+                    Compress, resize and convert
+                    your images quickly.
+                </p>
+            </div>
+
+
+            <div class="app-card">
+                <div class="icon">📝</div>
+                <h3>Text Tools</h3>
+                <p>
+                    Format, count and transform
+                    your text efficiently.
+                </p>
+            </div>
+
+
+            <div class="app-card">
+                <div class="icon">💻</div>
+                <h3>Developer Tools</h3>
+                <p>
+                    Useful utilities for developers
+                    in one workspace.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- AI Agent -->
+    <section class="ai-section" id="ai-agent">
+
+        <div class="ai-content">
+
+            <p class="tagline">
+                🤖 AGENTIC AI
+            </p>
+
+            <h2>
+                Don't choose the tools.<br>
+                <span>Tell CloudNest your goal.</span>
+            </h2>
+
+            <p>
+                CloudNest's Agentic AI understands your goal,
+                creates a plan, selects the required tools,
+                executes the tasks and verifies the result.
+            </p>
+
+            <div class="example-box">
+
+                <strong>Try saying:</strong>
+
+                <p>
+                    "Convert these images to PDF,
+                    compress the PDF and save it
+                    to my Cloud Workspace."
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Workspace -->
+    <section class="workspace" id="workspace">
+
+        <p class="tagline">☁️ CLOUD WORKSPACE</p>
+
+        <h2>
+            Your files.<br>
+            <span>Your workspace.</span>
+        </h2>
+
+        <p>
+            Store, organize and access your processed
+            files from your CloudNest workspace.
+        </p>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <div class="logo">
+            ☁️ CloudNest
+        </div>
+
+        <p>
+            A Cloud-Based Productivity Platform with Agentic AI
+        </p>
+
+        <p class="copyright">
+            © 2026 CloudNest. All rights reserved.
+        </p>
+
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Compress PDF | CloudNest</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .tool-page {
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .tool-container {
+            width: 100%;
+            max-width: 850px;
+        }
+
+        .tool-back {
+            display: inline-block;
+            margin-bottom: 25px;
+            text-decoration: none;
+        }
+
+        .tool-page .dashboard-header {
+            margin-bottom: 30px;
+        }
+
+        .tool-page .ai-agent-card {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .compression-options {
+            margin: 25px 0;
+            text-align: left;
+        }
+
+        .compression-options label {
+            display: block;
+            padding: 15px;
+            margin-top: 12px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .compression-options label span {
+            display: block;
+            margin: 5px 0 0 25px;
+            font-size: 13px;
+            opacity: 0.75;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<main class="tool-page">
+
+    <div class="tool-container">
+
+        <a href="{{ url_for('pdf_tools') }}" class="tool-back">
+            ← Back to PDF Tools
+        </a>
+
+        <header class="dashboard-header">
+
+            <div>
+                <h1>Compress PDF 🗜️</h1>
+
+                <p>
+                    Reduce your PDF file size while keeping the
+                    document usable and readable.
+                </p>
+            </div>
+
+            <div class="user-avatar">
+                {{ name[0]|upper }}
+            </div>
+
+        </header>
+
+        <section class="ai-agent-card">
+
+            <span class="ai-badge">
+                🗜️ PDF TOOL
+            </span>
+
+            <h2>Compress your PDF</h2>
+
+            <p>
+                Upload a PDF and CloudNest will optimize it
+                to reduce unnecessary file size.
+            </p>
+
+            <form method="POST"
+                  action="{{ url_for('compress_pdf') }}"
+                  enctype="multipart/form-data">
+
+                <div class="upload-box">
+
+                    <div class="tool-icon">
+                        📁
+                    </div>
+
+                    <h3>Select a PDF file</h3>
+
+                    <p>Upload one PDF document.</p>
+
+                    <input
+                        type="file"
+                        name="pdf_file"
+                        accept=".pdf,application/pdf"
+                        required
+                    >
+
+                </div>
+
+                <div class="compression-options">
+
+                    <h3>Compression Level</h3>
+
+                    <label>
+
+                        <input
+                            type="radio"
+                            name="compression_level"
+                            value="standard"
+                            checked
+                        >
+
+                        Standard
+
+                        <span>
+                            Balanced quality and file size
+                        </span>
+
+                    </label>
+
+                    <label>
+
+                        <input
+                            type="radio"
+                            name="compression_level"
+                            value="maximum"
+                        >
+
+                        Maximum
+
+                        <span>
+                            Stronger optimization
+                        </span>
+
+                    </label>
+
+                </div>
+
+                <button type="submit" class="ai-button">
+                    🗜️ Compress PDF
+                </button>
+
+            </form>
+
+        </section>
+
+    </div>
+
+</main>
+
+</body>
+</html>

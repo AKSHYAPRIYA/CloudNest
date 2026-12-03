@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Code Formatter - CloudNest</title>
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}">
+
+<style>
+
+.tool-page {
+    min-height: 100vh;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.tool-container {
+    width: 100%;
+    max-width: 1100px;
+}
+
+.tool-back {
+    display: inline-block;
+    margin-bottom: 25px;
+    text-decoration: none;
+}
+
+.tool-page .dashboard-header {
+    margin-bottom: 30px;
+}
+
+.code-card {
+    width: 100%;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+    box-sizing: border-box;
+}
+
+.code-card label {
+    display: block;
+    font-weight: bold;
+    margin: 15px 0 10px;
+}
+
+.code-card select,
+.code-card textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 9px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.code-card select:focus,
+.code-card textarea:focus {
+    border-color: #2563eb;
+}
+
+.code-card textarea {
+    min-height: 330px;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    resize: vertical;
+}
+
+.code-card button {
+    margin-top: 15px;
+    border: 0;
+    padding: 12px 22px;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+}
+
+.code-card button:hover {
+    background: #1d4ed8;
+}
+
+.code-result {
+    margin-top: 25px;
+}
+
+@media(max-width:600px) {
+    .code-card {
+        padding: 20px;
+    }
+
+    .code-card button {
+        width: 100%;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<main class="tool-page">
+
+<div class="tool-container">
+
+    <!-- BACK BUTTON -->
+    <a href="{{ url_for('developer_tools') }}" class="tool-back">
+        ← Back to Developer Tools
+    </a>
+
+    <!-- HEADER -->
+    <header class="dashboard-header">
+
+        <div>
+            <h1>💻 Code Formatter</h1>
+            <p>Format your source code with clean indentation.</p>
+        </div>
+
+        <div class="user-avatar">
+            {{ name[0]|upper }}
+        </div>
+
+    </header>
+
+    <!-- TOOL CONTENT -->
+    <section class="code-card">
+
+        <form method="POST">
+
+            <label for="language">
+                Programming Language
+            </label>
+
+            <select name="language" id="language">
+
+                <option value="python">Python</option>
+                <option value="javascript">JavaScript</option>
+                <option value="java">Java</option>
+                <option value="c">C</option>
+                <option value="cpp">C++</option>
+                <option value="css">CSS</option>
+
+            </select>
+
+            <label for="code">
+                Enter Code
+            </label>
+
+            <textarea
+                name="code"
+                id="code"
+                placeholder="Paste your code here..."
+            >{{ request.form.get('code','') }}</textarea>
+
+            <button type="submit">
+                ✨ Format Code
+            </button>
+
+        </form>
+
+        {% if formatted_code %}
+
+        <div class="code-result">
+
+            <label for="result">
+                Formatted Code
+            </label>
+
+            <textarea id="result" readonly>{{ formatted_code }}</textarea>
+
+            <button onclick="copyCode()" type="button">
+                📋 Copy Code
+            </button>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+</main>
+
+<script>
+
+function copyCode() {
+
+    const result = document.getElementById("result");
+
+    if (!result) {
+        return;
+    }
+
+    navigator.clipboard.writeText(result.value)
+        .then(function() {
+            alert("Code copied!");
+        })
+        .catch(function() {
+            alert("Unable to copy code.");
+        });
+
+}
+
+</script>
+
+</body>
+</html>

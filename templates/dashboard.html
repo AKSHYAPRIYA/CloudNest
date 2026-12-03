@@ -1,0 +1,416 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CloudNest Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/sidebar.css') }}">
+
+    <style>
+        /* Dashboard Layout */
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+            width: 100%;
+            background: #f8fafc;
+        }
+
+        .dashboard > .sidebar {
+            flex: 0 0 240px;
+            width: 240px;
+            min-width: 240px;
+            min-height: 100vh;
+            display: block;
+            background: #111827;
+            border: none;
+        }
+
+        .dashboard-main {
+            flex: 1;
+            min-width: 0;
+            width: calc(100% - 240px);
+            max-width: none;
+            padding: 35px;
+            box-sizing: border-box;
+        }
+
+        /* Header */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .dashboard-header h1 {
+            font-size: 30px;
+            color: #111827;
+            margin-bottom: 8px;
+        }
+
+        .dashboard-header p {
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        .user-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #2563eb;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        /* AI Agent Banner */
+        .ai-agent-card {
+            background: linear-gradient(120deg, #1d4ed8, #6366f1);
+            padding: 38px;
+            border-radius: 18px;
+            color: white;
+            margin-bottom: 38px;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.15);
+        }
+
+        .ai-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.18);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .ai-agent-card h2 {
+            font-size: 27px;
+            margin: 20px 0 12px;
+        }
+
+        .ai-agent-card p {
+            max-width: 650px;
+            line-height: 1.7;
+            color: #e0e7ff;
+        }
+
+        .ai-button {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 12px 22px;
+            background: white;
+            color: #1d4ed8;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .ai-button:hover {
+            background: #eff6ff;
+        }
+
+        /* Quick Tools */
+        .tools-section {
+            margin-bottom: 38px;
+        }
+
+        .section-title {
+            margin-bottom: 22px;
+        }
+
+        .section-title h2 {
+            font-size: 24px;
+            color: #111827;
+            margin-bottom: 7px;
+        }
+
+        .section-title p {
+            color: #64748b;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .tool-card {
+            background: white;
+            padding: 24px;
+            border: 1px solid #e2e8f0;
+            border-radius: 15px;
+            transition: 0.2s;
+            box-shadow: 0 3px 12px rgba(15,23,42,0.04);
+        }
+
+        .tool-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(15,23,42,0.08);
+        }
+
+        .tool-icon {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eff6ff;
+            border-radius: 13px;
+            font-size: 27px;
+            margin-bottom: 18px;
+        }
+
+        .tool-card h3 {
+            font-size: 17px;
+            color: #111827;
+            margin-bottom: 10px;
+        }
+
+        .tool-card p {
+            font-size: 14px;
+            color: #64748b;
+            line-height: 1.6;
+            min-height: 65px;
+            margin-bottom: 18px;
+        }
+
+        .tool-btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .tool-btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* Workspace */
+        .workspace-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 30px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+        }
+
+        .workspace-badge {
+            color: #2563eb;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .workspace-card h2 {
+            color: #111827;
+            font-size: 23px;
+            margin: 12px 0;
+        }
+
+        .workspace-card p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .workspace-card button {
+            padding: 12px 20px;
+            background: #e2e8f0;
+            color: #64748b;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: not-allowed;
+            white-space: nowrap;
+        }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .tools-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 650px) {
+            .dashboard {
+                flex-direction: column;
+            }
+
+            .dashboard > .sidebar {
+                width: 100%;
+                min-width: 0;
+                min-height: auto;
+                flex: 0 0 auto;
+            }
+
+            .dashboard-main {
+                width: 100%;
+                padding: 20px;
+            }
+
+            .dashboard-header h1 {
+                font-size: 23px;
+            }
+
+            .ai-agent-card {
+                padding: 25px;
+            }
+
+            .ai-agent-card h2 {
+                font-size: 22px;
+            }
+
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .workspace-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        {% include 'partials/sidebar.html' %}
+
+        <main class="dashboard-main">
+
+            <!-- Header -->
+            <header class="dashboard-header">
+
+                <div>
+                    <h1>Welcome, {{ name }} 👋</h1>
+                    <p>What would you like to accomplish today?</p>
+                </div>
+
+                <div class="user-avatar">
+                    {{ name[0]|upper }}
+                </div>
+
+            </header>
+
+            <!-- AI Agent -->
+            <section class="ai-agent-card">
+
+                <div class="ai-agent-content">
+
+                    <span class="ai-badge">🤖 AGENTIC AI</span>
+
+                    <h2>
+                        Tell CloudNest what you want to accomplish.
+                    </h2>
+
+                    <p>
+                        CloudNest can understand your goal, plan the required
+                        steps, select the right tools and execute the task.
+                    </p>
+
+                    <a href="{{ url_for('ai_agent') }}" class="ai-button">
+                        Start with AI Agent →
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- Quick Tools -->
+            <section class="tools-section">
+
+                <div class="section-title">
+                    <h2>Quick Tools</h2>
+                    <p>Powerful productivity tools in one place.</p>
+                </div>
+
+                <div class="tools-grid">
+
+                    <div class="tool-card">
+                        <div class="tool-icon">📄</div>
+                        <h3>PDF & Documents</h3>
+                        <p>Merge, split, compress and convert documents.</p>
+                        <a href="{{ url_for('pdf_tools') }}" class="tool-btn">
+                            Open Tools →
+                        </a>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">🖼️</div>
+                        <h3>Image Tools</h3>
+                        <p>Resize, convert and optimize your images.</p>
+                        <a href="{{ url_for('image_tools') }}" class="tool-btn">
+                            Open Tools →
+                        </a>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">📝</div>
+                        <h3>Text Tools</h3>
+                        <p>Format, transform and process your text.</p>
+                        <a href="{{ url_for('text_tools') }}" class="tool-btn">
+                            Open Tools →
+                        </a>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">💻</div>
+                        <h3>Developer Tools</h3>
+                        <p>Useful utilities for developers and students.</p>
+                        <a href="{{ url_for('developer_tools') }}" class="tool-btn">
+                            Open Tools →
+                        </a>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Cloud Workspace -->
+            <section class="workspace-card">
+
+                <div>
+                    <span class="workspace-badge">
+                        ☁️ CLOUD WORKSPACE
+                    </span>
+
+                    <h2>Your files, available anywhere.</h2>
+
+                    <p>
+                        Store, manage and access your files securely
+                        through your CloudNest workspace.
+                    </p>
+                </div>
+
+                <button disabled>
+                    Coming Soon
+                </button>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Watermark | CloudNest</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .tool-page {
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .tool-container {
+            width: 100%;
+            max-width: 850px;
+        }
+
+        .tool-back {
+            display: inline-block;
+            margin-bottom: 25px;
+            text-decoration: none;
+        }
+
+        .tool-page .dashboard-header {
+            margin-bottom: 30px;
+        }
+
+        .tool-page .tool-card {
+            width: 100%;
+            max-width: 700px;
+            margin: 0 auto;
+            box-sizing: border-box;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<main class="tool-page">
+
+    <div class="tool-container">
+
+        <!-- BACK BUTTON -->
+        <a href="{{ url_for('image_tools') }}" class="tool-back">
+            ← Back to Image Tools
+        </a>
+
+        <!-- HEADER -->
+        <header class="dashboard-header">
+
+            <div>
+
+                <h1>Add Watermark 💧</h1>
+
+                <p>
+                    Protect your image by adding a text watermark.
+                </p>
+
+            </div>
+
+            <div class="user-avatar">
+                {{ name[0]|upper }}
+            </div>
+
+        </header>
+
+        <!-- TOOL CONTENT -->
+        <section class="tools-section">
+
+            <div class="section-title">
+
+                <h2>Add Watermark</h2>
+
+                <p>
+                    Upload an image and enter your watermark text.
+                </p>
+
+            </div>
+
+            <div class="tool-card">
+
+                <div class="tool-icon">
+                    💧
+                </div>
+
+                <h3>Watermark Your Image</h3>
+
+                <p>
+                    Add a custom text watermark to your image.
+                </p>
+
+                <form method="POST"
+                      action="{{ url_for('add_watermark') }}"
+                      enctype="multipart/form-data">
+
+                    <!-- IMAGE -->
+                    <div style="margin-top:25px;text-align:left;">
+
+                        <label for="image_file">
+                            <strong>Select Image</strong>
+                        </label>
+
+                        <input
+                            type="file"
+                            id="image_file"
+                            name="image_file"
+                            accept=".jpg,.jpeg,.png,.webp"
+                            required
+                            style="
+                                display:block;
+                                width:100%;
+                                margin-top:10px;
+                                padding:12px;
+                                border:1px solid #ccc;
+                                border-radius:8px;
+                                box-sizing:border-box;
+                            "
+                        >
+
+                    </div>
+
+                    <!-- WATERMARK TEXT -->
+                    <div style="margin-top:20px;text-align:left;">
+
+                        <label for="watermark_text">
+                            <strong>Watermark Text</strong>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="watermark_text"
+                            name="watermark_text"
+                            placeholder="Enter watermark text"
+                            required
+                            style="
+                                display:block;
+                                width:100%;
+                                margin-top:10px;
+                                padding:12px;
+                                border:1px solid #ccc;
+                                border-radius:8px;
+                                box-sizing:border-box;
+                            "
+                        >
+
+                    </div>
+
+                    <!-- INFO -->
+                    <div style="
+                        margin-top:20px;
+                        padding:15px;
+                        background:#f5f5f5;
+                        border-radius:8px;
+                        text-align:left;
+                    ">
+
+                        <p style="margin:0;">
+                            💡 Example:
+                            <strong>CloudNest</strong>,
+                            <strong>© 2026</strong>,
+                            or your name.
+                        </p>
+
+                    </div>
+
+                    <!-- BUTTON -->
+                    <button
+                        type="submit"
+                        style="
+                            margin-top:25px;
+                            padding:12px 25px;
+                            border:none;
+                            border-radius:8px;
+                            cursor:pointer;
+                        "
+                    >
+                        💧 Add Watermark →
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+</body>
+</html>
